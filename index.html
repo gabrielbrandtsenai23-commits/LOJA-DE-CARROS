@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoPrime Motors</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #090a0d;
+  --surface: #111318;
+  --surface2: #181b22;
+  --border: #232630;
+  --accent: #2563eb;
+  --accent-light: #3b82f6;
+  --accent-glow: rgba(37,99,235,0.25);
+  --price: #60a5fa;
+  --text: #f0f2f8;
+  --text-muted: #7b8099;
+  --text-faint: #3d4155;
+  --radius: 16px;
+  --nav-h: 72px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════
+   NAV
+══════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%;
+  background: rgba(9,10,13,0.85);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.3s;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--accent-light); }
+
+.nav-links {
+  display: flex; gap: 36px; list-style: none;
+}
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+.btn-sell {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-sell:hover { background: #1d4ed8; transform: scale(1.04); }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.hero {
+  position: relative;
+  height: 100vh; min-height: 600px;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(9,10,13,0.55) 0%, rgba(9,10,13,0.3) 40%, rgba(9,10,13,0.75) 100%),
+    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600&q=85') center/cover no-repeat;
+  transform: scale(1.04);
+  animation: heroZoom 14s ease-in-out infinite alternate;
+}
+@keyframes heroZoom {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.10); }
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 20px;
+  animation: fadeUp 0.9s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(37,99,235,0.18);
+  border: 1px solid rgba(59,130,246,0.4);
+  color: var(--price);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 22px;
+  backdrop-filter: blur(6px);
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  color: rgba(240,242,248,0.75);
+  margin-bottom: 36px;
+  max-width: 500px;
+  margin-left: auto; margin-right: auto;
+}
+
+/* Search bar */
+.search-bar {
+  background: rgba(255,255,255,0.97);
+  border-radius: 14px;
+  padding: 10px 10px 10px 16px;
+  display: inline-flex; align-items: center; gap: 8px;
+  flex-wrap: wrap;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  max-width: 640px;
+  width: 100%;
+}
+
+.search-bar select {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: #1a1c24;
+  padding: 8px 4px;
+  cursor: pointer;
+  flex: 1;
+  min-width: 90px;
+}
+
+.search-divider {
+  width: 1px; height: 28px;
+  background: #dde0ea;
+}
+
+.btn-search {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-search:hover { background: #1d4ed8; transform: scale(1.03); }
+
+.hero-stats {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  z-index: 2;
+  display: flex; gap: 40px;
+  animation: fadeUp 1.1s 0.3s ease both;
+}
+.stat { text-align: center; }
+.stat-n {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.6rem; font-weight: 800;
+  color: var(--text);
+}
+.stat-l { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ══════════════════════════════
+   SECTION COMMONS
+══════════════════════════════ */
+section { padding: 90px 5%; }
+
+.section-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 44px; gap: 20px; flex-wrap: wrap;
+}
+.section-head h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.section-head h2 span { color: var(--accent-light); }
+.section-head p { color: var(--text-muted); font-size: 0.9rem; max-width: 360px; }
+.link-all {
+  color: var(--accent-light);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 6px;
+  transition: gap 0.2s;
+}
+.link-all:hover { gap: 10px; }
+
+/* ══════════════════════════════
+   DESTAQUES / CAROUSEL
+══════════════════════════════ */
+#estoque { background: var(--bg); }
+
+/* filter pills */
+.filter-pills {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.pill {
+  padding: 7px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pill:hover, .pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* carousel */
+.carousel-wrap { position: relative; }
+.carousel-track-outer { overflow: hidden; }
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.77,0,0.175,1);
+}
+
+.card { flex: 0 0 calc(100% / 3); padding: 8px; }
+
+.card-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s;
+  cursor: pointer;
+}
+.card-inner:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 56px rgba(0,0,0,0.65), 0 0 0 1px var(--accent);
+  border-color: var(--accent);
+}
+
+.card-img-wrap { position: relative; height: 190px; overflow: hidden; }
+.card-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.card-inner:hover .card-img-wrap img { transform: scale(1.07); }
+
+.badge {
+  position: absolute; top: 12px; left: 12px;
+  background: rgba(37,99,235,0.18);
+  border: 1px solid rgba(59,130,246,0.4);
+  color: var(--price);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 100px;
+  backdrop-filter: blur(6px);
+}
+
+.card-body { padding: 18px 18px 20px; }
+.car-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.98rem; font-weight: 700;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+.car-meta {
+  font-size: 0.78rem; color: var(--text-muted);
+  display: flex; gap: 8px; align-items: center;
+  margin-bottom: 14px;
+}
+.mdot { width: 3px; height: 3px; border-radius: 50%; background: var(--border); }
+.car-price {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem; font-weight: 800;
+  color: var(--price);
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.btn-details {
+  display: block; width: 100%;
+  padding: 11px;
+  background: var(--accent);
+  color: #fff; border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem; font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-details:hover { background: #1d4ed8; transform: scale(1.02); }
+
+/* nav */
+.carousel-nav {
+  display: flex; align-items: center; justify-content: center;
+  gap: 20px; margin-top: 28px;
+}
+.nav-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.nav-btn:hover { background: var(--accent); border-color: var(--accent); transform: scale(1.1); }
+.nav-btn:disabled { opacity: 0.28; cursor: default; transform: none; }
+.nav-btn svg { width: 18px; height: 18px; }
+.dots { display: flex; gap: 7px; align-items: center; }
+.dot-item {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--border); border: none; cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.dot-item.active { background: var(--accent); transform: scale(1.4); }
+
+/* ══════════════════════════════
+   FINANCING
+══════════════════════════════ */
+#financiamento {
+  background: linear-gradient(135deg, #0d1220 0%, #0e1525 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.fin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.fin-visual {
+  position: relative;
+}
+
+.fin-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.fin-card::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+  pointer-events: none;
+}
+
+.fin-car-img {
+  width: 100%; border-radius: 10px; margin-bottom: 24px;
+  object-fit: cover; height: 160px;
+}
+
+.fin-progress-label {
+  display: flex; justify-content: space-between;
+  font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;
+}
+.fin-bar {
+  height: 6px; background: var(--border); border-radius: 100px; margin-bottom: 20px;
+}
+.fin-bar-fill {
+  height: 100%; width: 65%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  border-radius: 100px;
+}
+.fin-nums {
+  display: flex; gap: 20px;
+}
+.fin-num { flex: 1; }
+.fin-num-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--text);
+}
+.fin-num-lbl { font-size: 0.75rem; color: var(--text-muted); }
+
+.fin-text h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800; letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+.fin-text h2 span { color: var(--accent-light); }
+.fin-text p { color: var(--text-muted); margin-bottom: 32px; font-size: 0.95rem; line-height: 1.7; }
+
+.fin-features { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+.fin-feat {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 0.9rem; color: var(--text-muted);
+}
+.fin-feat-icon {
+  width: 38px; height: 38px; flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--accent-glow);
+  border: 1px solid rgba(59,130,246,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff; border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem; font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: #1d4ed8; transform: scale(1.03); }
+
+/* ══════════════════════════════
+   BRANDS
+══════════════════════════════ */
+#sobre { background: var(--bg); }
+
+.brands-strip {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin-top: 44px;
+}
+.brand-chip {
+  padding: 12px 22px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem; font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+.brand-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-light);
+  background: var(--accent-glow);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 60px;
+}
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.about-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.about-icon { font-size: 1.8rem; margin-bottom: 16px; }
+.about-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem; font-weight: 700;
+  margin-bottom: 8px;
+}
+.about-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ══════════════════════════════
+   CONTACT
+══════════════════════════════ */
+#contato {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.contact-info h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 800; letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+.contact-info h2 span { color: var(--accent-light); }
+.contact-info p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 32px; }
+
+.contact-details { display: flex; flex-direction: column; gap: 16px; }
+.contact-item {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 0.9rem; color: var(--text-muted);
+}
+.c-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--accent-glow);
+  border: 1px solid rgba(59,130,246,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--accent); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  background: #060709;
+  border-top: 1px solid var(--border);
+  padding: 48px 5% 28px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+.footer-brand .logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem; font-weight: 800;
+  color: var(--text); margin-bottom: 12px;
+}
+.footer-brand .logo span { color: var(--accent-light); }
+.footer-brand p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.7; }
+.footer-col h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-faint);
+  margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul a {
+  color: var(--text-muted); text-decoration: none;
+  font-size: 0.875rem;
+  transition: color 0.2s;
+}
+.footer-col ul a:hover { color: var(--text); }
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.8rem; color: var(--text-faint);
+  flex-wrap: wrap; gap: 12px;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 900px) {
+  .fin-grid, .contact-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .card { flex: 0 0 50%; }
+}
+@media (max-width: 640px) {
+  .nav-links, .btn-sell { display: none; }
+  .hamburger { display: flex; }
+  .card { flex: 0 0 85%; }
+  .about-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+  .search-bar { flex-direction: column; align-items: stretch; }
+  .search-divider { display: none; }
+}
+.btn-details{
+    display:block;
+    width:100%;
+    text-align:center;
+
+    padding:11px;
+
+    background:#2563eb;
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-size:.85rem;
+    font-weight:500;
+
+    transition:.3s;
+}
+
+.btn-details:hover{
+    background:#1d4ed8;
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">AUTO<span>PRIME</span></a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#estoque">Estoque</a></li>
+    <li><a href="#financiamento">Financiamento</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="btn-sell" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Vender Veículo</button>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Mais de 500 veículos disponíveis</div>
+    <h1>Encontre o carro<br>ideal para você</h1>
+    <p>Seminovos e novos com procedência garantida, financiamento facilitado e entrega em todo o Brasil.</p>
+    
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">500+</div><div class="stat-l">Veículos</div></div>
+    <div class="stat"><div class="stat-n">12 anos</div><div class="stat-l">No Mercado</div></div>
+    <div class="stat"><div class="stat-n">98%</div><div class="stat-l">Satisfação</div></div>
+    <div class="stat"><div class="stat-n">R$0</div><div class="stat-l">Taxa de Entrada</div></div>
+  </div>
+</section>
+
+<!-- ── ESTOQUE / CAROUSEL ── -->
+<section id="estoque">
+  <div class="section-head">
+    <div>
+      <h2>Veículos em <span>Destaque</span></h2>
+      <p>Selecionados com procedência verificada e revisão completa.</p>
+    </div>
+    <a href="#" class="link-all">Ver todos os veículos →</a>
+  </div>
+
+  <div class="filter-pills">
+    <button class="pill active" onclick="filterPill(this,'todos')">Todos</button>
+    <button class="pill" onclick="filterPill(this,'novo')">Novos</button>
+    <button class="pill" onclick="filterPill(this,'seminovo')">Seminovos</button>
+    <button class="pill" onclick="filterPill(this,'suv')">SUVs</button>
+    <button class="pill" onclick="filterPill(this,'esportivo')">Esportivos</button>
+  </div>
+
+  <div class="carousel-wrap">
+    <div class="carousel-track-outer">
+      <div class="carousel-track" id="track">
+
+        <div class="card" data-cat="seminovo">
+          <div class="card-inner">
+            <div class="card-img-wrap">
+              <img src="img/civic.jpg" alt="BMW 320i">
+              <span class="badge">Destaque</span>
+            </div>
+            <div class="card-body">
+              <p class="car-name">Honda Civic LXL 1.8</p>
+              <div class="car-meta"><span>2023</span><span class="mdot"></span><span>108.500 km</span><span class="mdot"></span><span>Flex</span></div>
+              <p class="car-price">R$ 48.700</p>
+              <a href="carro.html" class="btn-details">
+    Ver Detalhes
+</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-cat="novo suv">
+          <div class="card-inner">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=80" alt="Porsche Cayenne">
+              <span class="badge">Novo</span>
+            </div>
+            <div class="card-body">
+              <p class="car-name">Porsche Cayenne GTS</p>
+              <div class="car-meta"><span>2024</span><span class="mdot"></span><span>5.200 km</span><span class="mdot"></span><span>Flex</span></div>
+              <p class="car-price">R$ 689.000</p>
+              <a href="carro.html" class="btn-details">
+    Ver Detalhes
+</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-cat="seminovo">
+          <div class="card-inner">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&q=80" alt="Mercedes C300">
+              <span class="badge">Seminovo</span>
+            </div>
+            <div class="card-body">
+              <p class="car-name">Honda Civic LXL 1.8</p>
+              <div class="car-meta"><span>2008</span><span class="mdot"></span><span>253.500 km</span><span class="mdot"></span><span>Flex</span></div>
+              <p class="car-price">R$ 319.500</p>
+              <a href="carro.html" class="btn-details">
+    Ver Detalhes
+</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-cat="novo suv">
+          <div class="card-inner">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1617531653332-bd46c16f4d68?w=600&q=80" alt="Audi Q5">
+              <span class="badge">Novo</span>
+            </div>
+            <div class="card-body">
+              <p class="car-name">Audi Q5 Black Line</p>
+              <div class="car-meta"><span>2024</span><span class="mdot"></span><span>1.800 km</span><span class="mdot"></span><span>Flex</span></div>
+              <p class="car-price">R$ 489.900</p>
+              <a href="carro.html" class="btn-details">
+    Ver Detalhes
+</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-cat="esportivo seminovo">
+          <div class="card-inner">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80" alt="Ferrari 488">
+              <span class="badge">Exclusivo</span>
+            </div>
+            <div class="card-body">
+              <p class="car-name">Ferrari 488 GTB</p>
+              <div class="car-meta"><span>2021</span><span class="mdot"></span><span>9.100 km</span><span class="mdot"></span><span>Gasolina</span></div>
+              <p class="car-price">R$ 2.490.000</p>
+              <a href="carro.html" class="btn-details">
+    Ver Detalhes
+</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-cat="seminovo suv">
+          <div class="card-inner">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&q=80" alt="Range Rover Sport">
+              <span class="badge">Importado</span>
+            </div>
+            <div class="card-body">
+              <p class="car-name">Range Rover Sport HSE</p>
+              <div class="car-meta"><span>2023</span><span class="mdot"></span><span>18.700 km</span><span class="mdot"></span><span>Gasolina</span></div>
+              <p class="car-price">R$ 759.000</p>
+              <a href="carro.html" class="btn-details">
+    Ver Detalhes
+</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="carousel-nav">
+      <button class="nav-btn" id="prevBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="nextBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINANCIAMENTO ── -->
+<section id="financiamento">
+  <div class="fin-grid">
+    <div class="fin-visual">
+      <div class="fin-card">
+        <img src="https://images.unsplash.com/photo-1617531653332-bd46c16f4d68?w=600&q=80" alt="Audi Q5" class="fin-car-img">
+        <div class="fin-progress-label">
+          <span>Progresso da simulação</span>
+          <span>65%</span>
+        </div>
+        <div class="fin-bar"><div class="fin-bar-fill"></div></div>
+        <div class="fin-nums">
+          <div class="fin-num">
+            <div class="fin-num-val">R$ 489.900</div>
+            <div class="fin-num-lbl">Valor do veículo</div>
+          </div>
+          <div class="fin-num">
+            <div class="fin-num-val">72x R$ 6.800</div>
+            <div class="fin-num-lbl">Parcela estimada</div>
+          </div>
+          <div class="fin-num">
+            <div class="fin-num-val">0,89% a.m.</div>
+            <div class="fin-num-lbl">Taxa de juros</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fin-text">
+      <h2>Financiamento <span>facilitado</span> para você</h2>
+      <p>Trabalhamos com os principais bancos e financeiras do país para oferecer as melhores condições do mercado, com aprovação rápida e sem burocracia.</p>
+      <div class="fin-features">
+        <div class="fin-feat"><div class="fin-feat-icon">⚡</div>Aprovação em até 2 horas</div>
+        <div class="fin-feat"><div class="fin-feat-icon">💳</div>Entrada a partir de 10%</div>
+        <div class="fin-feat"><div class="fin-feat-icon">🏦</div>Mais de 15 parceiros financeiros</div>
+        <div class="fin-feat"><div class="fin-feat-icon">📋</div>Documentação 100% digital</div>
+      </div>
+      <button class="btn-primary" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">
+        Simular financiamento
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOBRE / MARCAS ── -->
+<section id="sobre">
+  <div class="section-head">
+    <div>
+      <h2>Por que escolher a <span>AutoPrime</span>?</h2>
+      <p>12 anos de mercado, transparência e compromisso com cada cliente.</p>
+    </div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-icon">🔍</div>
+      <h3>Procedência Garantida</h3>
+      <p>Todos os veículos passam por inspeção técnica completa de 150 pontos antes de entrar no estoque.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">🛡️</div>
+      <h3>Garantia de 1 Ano</h3>
+      <p>Oferecemos garantia de fábrica ou garantia AutoPrime em todos os veículos seminovos do estoque.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">🚗</div>
+      <h3>Test Drive em Casa</h3>
+      <p>Agende um test drive e levamos o carro até você. Sem deslocamento, sem compromisso.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">📦</div>
+      <h3>Entrega em Todo o Brasil</h3>
+      <p>Entregamos seu veículo onde você estiver, com todo o suporte de documentação e transferência.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">💰</div>
+      <h3>Melhor Avaliação do Mercado</h3>
+      <p>Compramos seu veículo usado com a melhor avaliação do mercado. Parte de entrada sem burocracia.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">🤝</div>
+      <h3>Suporte Pós-Venda</h3>
+      <p>Nossa equipe está disponível mesmo após a venda para ajudar com qualquer dúvida ou necessidade.</p>
+    </div>
+  </div>
+
+  <div class="brands-strip">
+    <div class="brand-chip">BMW</div>
+    <div class="brand-chip">Mercedes-Benz</div>
+    <div class="brand-chip">Audi</div>
+    <div class="brand-chip">Porsche</div>
+    <div class="brand-chip">Ferrari</div>
+    <div class="brand-chip">Lamborghini</div>
+    <div class="brand-chip">Range Rover</div>
+    <div class="brand-chip">Volvo</div>
+    <div class="brand-chip">Toyota</div>
+    <div class="brand-chip">Honda</div>
+    <div class="brand-chip">Volkswagen</div>
+    <div class="brand-chip">Chevrolet</div>
+  </div>
+</section>
+
+<!-- ── CONTATO ── -->
+<section id="contato">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>Fale com a <span>AutoPrime</span></h2>
+      <p>Nossa equipe está pronta para ajudar você a encontrar o veículo perfeito ou tirar qualquer dúvida sobre financiamento, troca ou venda.</p>
+      <div class="contact-details">
+        <div class="contact-item"><div class="c-icon">📍</div>Av. das Nações Unidas, 14.261 — São Paulo, SP</div>
+        <div class="contact-item"><div class="c-icon">📞</div>(11) 3000-0000 · WhatsApp disponível</div>
+        <div class="contact-item"><div class="c-icon">✉️</div>contato@autoprime.com.br</div>
+        <div class="contact-item"><div class="c-icon">🕐</div>Seg–Sex 9h–20h · Sáb 9h–17h</div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome completo</label>
+          <input type="text" placeholder="Seu nome">
+        </div>
+        <div class="form-group">
+          <label>Telefone</label>
+          <input type="tel" placeholder="(11) 00000-0000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" placeholder="seuemail@exemplo.com">
+      </div>
+      <div class="form-group">
+        <label>Assunto</label>
+        <select>
+          <option>Quero comprar um veículo</option>
+          <option>Quero vender meu veículo</option>
+          <option>Simulação de financiamento</option>
+          <option>Test drive</option>
+          <option>Outro assunto</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem</label>
+        <textarea placeholder="Como podemos ajudar você?"></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center">
+        Enviar mensagem
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">AUTO<span>PRIME</span></div>
+      <p>A sua concessionária premium com os melhores veículos novos e seminovos do Brasil, desde 2012.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Veículos</h4>
+      <ul>
+        <li><a href="#">Novos</a></li>
+        <li><a href="#">Seminovos</a></li>
+        <li><a href="#">SUVs</a></li>
+        <li><a href="#">Esportivos</a></li>
+        <li><a href="#">Importados</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#">Sobre nós</a></li>
+        <li><a href="#">Financiamento</a></li>
+        <li><a href="#">Vender Veículo</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Suporte</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Garantia</a></li>
+        <li><a href="#">Política de Privacidade</a></li>
+        <li><a href="#">Termos de Uso</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AutoPrime Motors. Todos os direitos reservados.</span>
+    <span>CNPJ 00.000.000/0001-00</span>
+  </div>
+</footer>
+
+<script>
+// ── CAROUSEL ──
+const track    = document.getElementById('track');
+const prevBtn  = document.getElementById('prevBtn');
+const nextBtn  = document.getElementById('nextBtn');
+const dotsWrap = document.getElementById('dots');
+const allCards = Array.from(track.querySelectorAll('.card'));
+let current = 0;
+
+function visibleCount() {
+  const w = window.innerWidth;
+  if (w <= 640) return 1;
+  if (w <= 900) return 2;
+  return 3;
+}
+function maxIndex() { return Math.max(0, allCards.length - Math.floor(visibleCount())); }
+
+function buildDots() {
+  dotsWrap.innerHTML = '';
+  for (let i = 0; i <= maxIndex(); i++) {
+    const d = document.createElement('button');
+    d.className = 'dot-item' + (i === current ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  }
+}
+
+function updateDots() {
+  dotsWrap.querySelectorAll('.dot-item').forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+function goTo(index) {
+  current = Math.max(0, Math.min(index, maxIndex()));
+  track.style.transform = `translateX(-${current * allCards[0].offsetWidth}px)`;
+  prevBtn.disabled = current === 0;
+  nextBtn.disabled = current >= maxIndex();
+  updateDots();
+}
+
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+
+let startX = 0;
+track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+track.addEventListener('touchend', e => {
+  const diff = startX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) goTo(current + (diff > 0 ? 1 : -1));
+});
+
+function init() { buildDots(); goTo(current); }
+init();
+window.addEventListener('resize', init);
+
+// ── FILTER PILLS ──
+function filterPill(btn, cat) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  allCards.forEach(c => {
+    const cats = c.dataset.cat || '';
+    c.style.display = (cat === 'todos' || cats.includes(cat)) ? '' : 'none';
+  });
+  current = 0;
+  setTimeout(init, 10);
+}
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  const sell  = document.querySelector('.btn-sell');
+  if (links) {
+    const open = links.style.display === 'flex';
+    links.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:#0e0f11;padding:28px 5%;gap:24px;border-bottom:1px solid #232630;z-index:99';
+    if (sell) sell.style.display = open ? '' : 'block';
+  }
+}
+
+// ── NAV SCROLL EFFECT ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').style.background =
+    window.scrollY > 60 ? 'rgba(9,10,13,0.97)' : 'rgba(9,10,13,0.85)';
+});
+</script>
+</body>
+</html>

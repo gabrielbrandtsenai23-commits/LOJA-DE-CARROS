@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honda Civic LXL Flex</title>
+
+    <link rel="stylesheet" href="carro.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<header>
+    <nav>
+
+    <a href="index.html" class="nav-logo">
+        AUTO<span>PRIME</span>
+    </a>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="#estoque">Estoque</a></li>
+        <li><a href="#financiamento">Financiamento</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+    </ul>
+
+    <button class="btn-sell">
+        Vender Veículo
+    </button>
+
+</nav>
+</header>
+<body>
+
+    <div class="container">
+
+        <div class="car-details">
+
+            <!-- GALERIA -->
+
+            <div class="gallery">
+
+                <h1>Honda Civic LXL Flex</h1>
+
+         <div class="main-image">
+
+    <button class="img-nav prev" onclick="fotoAnterior()">
+        ❮
+    </button>
+
+    <img id="mainPhoto"
+         src="img/civic.jpg"
+         alt="">
+
+    <button class="img-nav next" onclick="proximaFoto()">
+        ❯
+    </button>
+
+</div>
+
+                <div class="thumbnails">
+
+                    <img class="active"
+                        src="img/civic2.jpg"
+                        onclick="trocarFoto(this)">
+
+                    <img
+                        src="img/civic3.jpg"
+                        onclick="trocarFoto(this)">
+
+                    <img
+                        src="img/civic4.jpg"
+                        onclick="trocarFoto(this)">
+
+                    <img
+                        src="img/civic5.jpeg"
+                        onclick="trocarFoto(this)">
+
+                    <img
+                        src="img/civi6.jpeg"
+                        onclick="trocarFoto(this)">
+
+                </div>
+
+            </div>
+
+            <!-- SIDEBAR -->
+
+            <div class="sidebar">
+
+                <div class="price-card">
+
+                    <div class="price">
+                        R$ 58.200
+                    </div>
+
+                    <button class="btn whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp
+                    </button>
+
+                    <button class="btn phone">
+                        <i class="fa-solid fa-phone"></i>
+                        Telefone
+                    </button>
+
+                </div>
+
+                
+
+            </div>
+
+        </div>
+
+        <!-- FICHA TÉCNICA -->
+
+        <section class="specs">
+
+            <h2>Ficha Técnica</h2>
+
+            <div class="spec-grid">
+
+                <div class="spec-item">
+                    <span>Marca</span>
+                    <strong>Honda</strong>
+                </div>
+
+                <div class="spec-item">
+                    <span>Modelo</span>
+                    <strong>Civic LXL Flex</strong>
+                </div>
+
+                <div class="spec-item">
+                    <span>Ano</span>
+                    <strong>2011</strong>
+                </div>
+
+                <div class="spec-item">
+                    <span>Quilometragem</span>
+                    <strong>92.000 km</strong>
+                </div>
+
+                <div class="spec-item">
+                    <span>Câmbio</span>
+                    <strong>Automático</strong>
+                </div>
+
+                <div class="spec-item">
+                    <span>Combustível</span>
+                    <strong>Flex</strong>
+                </div>
+
+                <div class="spec-item">
+                    <span>Portas</span>
+                    <strong>4</strong>
+                </div>
+
+                <div class="spec-item">
+                    <span>Cor</span>
+                    <strong>Preto</strong>
+                </div>
+
+                <div class="spec-item">
+                    <span>Motor</span>
+                    <strong>1.8</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- OPCIONAIS -->
+
+        <section class="specs">
+
+            <h2>Opcionais</h2>
+
+            <div class="spec-grid">
+
+                <div class="spec-item">
+                    <strong>✓ Ar Condicionado</strong>
+                </div>
+
+                <div class="spec-item">
+                    <strong>✓ Direção Hidráulica</strong>
+                </div>
+
+                <div class="spec-item">
+                    <strong>✓ Central Multimídia</strong>
+                </div>
+
+                <div class="spec-item">
+                    <strong>✓ Airbag</strong>
+                </div>
+
+                <div class="spec-item">
+                    <strong>✓ ABS</strong>
+                </div>
+
+                <div class="spec-item">
+                    <strong>✓ Rodas de Liga Leve</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DESCRIÇÃO -->
+
+        <section class="specs">
+
+            <h2>Descrição</h2>
+
+            <p>
+                Honda Civic LXL Flex extremamente conservado.
+                Veículo revisado, documentação em dia,
+                pneus em excelente estado e pronto para transferência.
+                Aceitamos troca e financiamento.
+            </p>
+
+        </section>
+
+    </div>
+
+    <script>
+
+        function trocarFoto(elemento){
+
+            document.getElementById("mainPhoto").src =
+            elemento.src;
+
+            document
+            .querySelectorAll(".thumbnails img")
+            .forEach(img => img.classList.remove("active"));
+
+            elemento.classList.add("active");
+
+        }
+        const fotos = [
+    "img/civic.jpg",
+    "img/civic2.jpg",
+    "img/civic3.jpg",
+    "img/civic4.jpg",
+    "img/civic5.jpeg",
+    "img/civi6.jpeg"
+];
+
+let fotoAtual = 0;
+
+function atualizarFoto() {
+
+    document.getElementById("mainPhoto").src = fotos[fotoAtual];
+
+    document
+        .querySelectorAll(".thumbnails img")
+        .forEach(img => img.classList.remove("active"));
+
+    const thumbs = document.querySelectorAll(".thumbnails img");
+
+    if (fotoAtual > 0) {
+        thumbs[fotoAtual - 1].classList.add("active");
+    }
+}
+
+function proximaFoto() {
+
+    fotoAtual++;
+
+    if (fotoAtual >= fotos.length) {
+        fotoAtual = 0;
+    }
+
+    atualizarFoto();
+}
+
+function fotoAnterior() {
+
+    fotoAtual--;
+
+    if (fotoAtual < 0) {
+        fotoAtual = fotos.length - 1;
+    }
+
+    atualizarFoto();
+}
+
+function trocarFoto(elemento) {
+
+    document.getElementById("mainPhoto").src = elemento.src;
+
+    document
+        .querySelectorAll(".thumbnails img")
+        .forEach(img => img.classList.remove("active"));
+
+    elemento.classList.add("active");
+
+    fotoAtual = fotos.findIndex(foto =>
+        elemento.src.includes(foto)
+    );
+}
+
+// autoplay opcional
+// setInterval(proximaFoto, 4000);
+
+    </script>
+
+</body>
+
+</html>
